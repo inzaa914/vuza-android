@@ -39,6 +39,17 @@ class TtsService {
     required VideoProjectConfig config,
     required ApiSettings settings,
   }) async {
+    if (config.ttsProvider == TtsProvider.cartesiaSonic &&
+        settings.cartesiaApiKey.trim().isNotEmpty) {
+      return _synthesizeCartesiaSonic(
+        text: text,
+        outputPath: outputPath,
+        apiKey: settings.cartesiaApiKey.trim(),
+        voiceId: settings.cartesiaVoiceId.trim(),
+        langCode: config.languageCode.split('-').first,
+      );
+    }
+
     if (config.ttsProvider == TtsProvider.elevenLabs &&
         settings.elevenLabsApiKey.trim().isNotEmpty) {
       return _synthesizeElevenLabs(
@@ -56,13 +67,45 @@ class TtsService {
         voice: config.edgeVoice,
       );
     } catch (_) {
-      // Automatic free fallback if Edge TTS blocks IP/403
       return _synthesizeGoogleFallback(
         text: text,
         outputPath: outputPath,
         langCode: config.languageCode.split('-').first,
       );
     }
+  }
+
+  Future<String> _synthesizeCartesiaSonic({
+    required String text,
+    required String outputPath,
+    required String apiKey,
+    required String voiceId,
+    required String langCode,
+  }) async {
+    final res = await _dio.post<List<int>>(
+      'https://api.cartesia.ai/tts/bytes',
+      options: Options(
+        responseType: ResponseType.bytes,
+        headers: {
+          'X-API-Key': apiKey,
+          'Cartesia-Version': '2026-08-14',
+          'Content-Type': 'application/json',
+        },
+      ),
+      data: {
+        'model_id': 'sonic-3.6',
+        'transcript': text,
+        'voice': {'mode': 'id', 'id': voiceId},
+        'output_format': {
+          'container': 'mp3',
+          'bit_rate': 128000,
+          'sample_rate': 44100,
+        },
+        'language': langCode,
+      },
+    );
+    await File(outputPath).writeAsBytes(res.data!);
+    return outputPath;
   }
 
   Future<String> _synthesizeEdgeTts({

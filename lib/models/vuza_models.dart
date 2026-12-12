@@ -82,6 +82,7 @@ enum NicheTemplate {
 
 enum TtsProvider {
   edgeTts('Edge TTS (Free)'),
+  cartesiaSonic('Cartesia Sonic'),
   elevenLabs('ElevenLabs');
 
   final String label;
@@ -99,6 +100,8 @@ class ApiSettings {
   String pixabayApiKey;
   String elevenLabsApiKey;
   String elevenLabsVoiceId;
+  String cartesiaApiKey;
+  String cartesiaVoiceId;
   String youtubeClientId;
   String watermarkPath;
   String bgmPath;
@@ -114,6 +117,8 @@ class ApiSettings {
     this.pixabayApiKey = '',
     this.elevenLabsApiKey = '',
     this.elevenLabsVoiceId = '21m00Tcm4TlvDq8ikWAM',
+    this.cartesiaApiKey = '',
+    this.cartesiaVoiceId = 'a0e99841-438c-4a64-b679-ae501e7d6091',
     this.youtubeClientId = '',
     this.watermarkPath = '',
     this.bgmPath = '',
@@ -130,6 +135,8 @@ class ApiSettings {
         'pixabayApiKey': pixabayApiKey,
         'elevenLabsApiKey': elevenLabsApiKey,
         'elevenLabsVoiceId': elevenLabsVoiceId,
+        'cartesiaApiKey': cartesiaApiKey,
+        'cartesiaVoiceId': cartesiaVoiceId,
         'youtubeClientId': youtubeClientId,
         'watermarkPath': watermarkPath,
         'bgmPath': bgmPath,
@@ -147,6 +154,8 @@ class ApiSettings {
         pixabayApiKey: json['pixabayApiKey'] ?? '',
         elevenLabsApiKey: json['elevenLabsApiKey'] ?? '',
         elevenLabsVoiceId: json['elevenLabsVoiceId'] ?? '21m00Tcm4TlvDq8ikWAM',
+        cartesiaApiKey: json['cartesiaApiKey'] ?? '',
+        cartesiaVoiceId: json['cartesiaVoiceId'] ?? 'a0e99841-438c-4a64-b679-ae501e7d6091',
         youtubeClientId: json['youtubeClientId'] ?? '',
         watermarkPath: json['watermarkPath'] ?? '',
         bgmPath: json['bgmPath'] ?? '',

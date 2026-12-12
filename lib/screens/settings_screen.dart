@@ -24,6 +24,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final _pixabayCtrl = TextEditingController();
   final _elevenKeyCtrl = TextEditingController();
   final _elevenVoiceCtrl = TextEditingController();
+  final _cartesiaKeyCtrl = TextEditingController();
+  final _cartesiaVoiceCtrl = TextEditingController();
   final _ytClientCtrl = TextEditingController();
 
   @override
@@ -42,6 +44,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _pixabayCtrl.text = _settings.pixabayApiKey;
     _elevenKeyCtrl.text = _settings.elevenLabsApiKey;
     _elevenVoiceCtrl.text = _settings.elevenLabsVoiceId;
+    _cartesiaKeyCtrl.text = _settings.cartesiaApiKey;
+    _cartesiaVoiceCtrl.text = _settings.cartesiaVoiceId;
     _ytClientCtrl.text = _settings.youtubeClientId;
     if (mounted) setState(() => _loading = false);
   }
@@ -55,6 +59,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _settings.pixabayApiKey = _pixabayCtrl.text.trim();
     _settings.elevenLabsApiKey = _elevenKeyCtrl.text.trim();
     _settings.elevenLabsVoiceId = _elevenVoiceCtrl.text.trim();
+    _settings.cartesiaApiKey = _cartesiaKeyCtrl.text.trim();
+    _settings.cartesiaVoiceId = _cartesiaVoiceCtrl.text.trim();
     _settings.youtubeClientId = _ytClientCtrl.text.trim();
     await _storage.saveSettings(_settings);
     if (mounted) {
@@ -128,6 +134,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _field('ElevenLabs API Key (Optional)', _elevenKeyCtrl,
                 obscure: true),
             _field('ElevenLabs Custom Voice ID', _elevenVoiceCtrl),
+            _field('Cartesia Sonic API Key', _cartesiaKeyCtrl, obscure: true),
+            _field('Cartesia Voice ID', _cartesiaVoiceCtrl),
             _field('YouTube OAuth Client ID', _ytClientCtrl),
             const SizedBox(height: 8),
             Row(
